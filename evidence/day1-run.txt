@@ -1,0 +1,19 @@
+probkit — Day 1 CLI demo runs
+Date: Dec 1, 2026
+Interpreter: Python 3.12.3 (system python3 is the same 3.12.3; probkit itself has zero dependencies)
+
+$ python -m probkit dice --sides 6 --count 2 --target 7
+P(sum = 7) = 1/6 ≈ 0.166667
+
+$ python -m probkit dice --sides 6 --count 2 --target 2
+P(sum = 2) = 1/36 ≈ 0.027778
+
+$ python -m probkit dice --sides 20 --count 1 --target 20
+P(sum = 20) = 1/20 ≈ 0.050000
+
+$ python -m probkit coin --flips 10 --heads 3
+P(X = 3) = 15/128 ≈ 0.117188
+
+$ python -m probkit coin --flips 5 --heads 5
+P(X = 5) = 1/32 ≈ 0.031250
+
