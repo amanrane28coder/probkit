@@ -38,6 +38,53 @@ def cmd_coin(args: argparse.Namespace) -> int:
     return 0
 
 
+def parse_outcomes(text: str) -> list[tuple[Fraction, Fraction]]:
+    """Parse ``"0.6:10,0.4:-5"`` into exact (probability, value) Fraction pairs.
+
+    Decimal strings are handed to Fraction directly, so ``0.6`` becomes
+    exactly ``3/5`` — no float ever touches the values.
+    """
+    pairs: list[tuple[Fraction, Fraction]] = []
+    for chunk in text.split(","):
+        chunk = chunk.strip()
+        if not chunk:
+            continue
+        prob_text, sep, value_text = chunk.partition(":")
+        if not sep:
+            raise ValueError(f"invalid outcome {chunk!r}: expected the form prob:value")
+        try:
+            pairs.append((Fraction(prob_text.strip()), Fraction(value_text.strip())))
+        except ValueError:
+            raise ValueError(f"invalid number in outcome {chunk!r}") from None
+    if not pairs:
+        raise ValueError("no outcomes given")
+    return pairs
+
+
+def cmd_ev(args: argparse.Namespace) -> int:
+    value = core.expected_value(parse_outcomes(args.outcomes))
+    print(f"E[X] = {format_fraction(value)} ≈ {float(value):.6f}")
+    return 0
+
+
+def cmd_kelly(args: argparse.Namespace) -> int:
+    try:
+        win_probability = Fraction(args.p)
+        net_odds = Fraction(args.odds)
+    except ValueError:
+        raise ValueError("p and odds must be numbers, e.g. --p 0.55 --odds 1.0") from None
+    raw = core.kelly_fraction(win_probability, net_odds)
+    if raw <= 0:
+        print(f"f* = {format_fraction(raw)} ≈ {float(raw):.6f}")
+        print("No edge: the Kelly fraction is not positive, so it is clamped to 0 — don't bet.")
+    else:
+        print(
+            f"f* = {format_fraction(raw)} ≈ {float(raw):.6f} "
+            f"({float(raw) * 100:.2f}% of bankroll)"
+        )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser with all registered subcommands."""
     parser = argparse.ArgumentParser(
@@ -61,6 +108,23 @@ def build_parser() -> argparse.ArgumentParser:
         help="compute P(X >= heads) instead of P(X = heads)",
     )
     coin.set_defaults(handler=cmd_coin)
+
+    ev = subparsers.add_parser("ev", help="expected value of a discrete distribution")
+    ev.add_argument(
+        "--outcomes",
+        required=True,
+        help='comma-separated prob:value pairs, e.g. "0.6:10,0.4:-5"',
+    )
+    ev.set_defaults(handler=cmd_ev)
+
+    kelly = subparsers.add_parser("kelly", help="Kelly-criterion bankroll fraction")
+    kelly.add_argument("--p", required=True, help="win probability, e.g. 0.55")
+    kelly.add_argument(
+        "--odds",
+        required=True,
+        help="net odds b (profit per unit staked; 1.0 = even money)",
+    )
+    kelly.set_defaults(handler=cmd_kelly)
 
     return parser
 

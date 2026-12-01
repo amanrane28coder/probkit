@@ -26,3 +26,30 @@ def test_coin_rejects_heads_above_flips(capsys):
 def test_coin_rejects_negative_flips(capsys):
     assert main(["coin", "--flips", "-1", "--heads", "0"]) == 2
     assert "error:" in capsys.readouterr().err
+
+
+def test_ev_rejects_probabilities_not_summing_to_one(capsys):
+    assert main(["ev", "--outcomes", "0.5:10,0.4:-5"]) == 2
+    err = capsys.readouterr().err
+    assert "error:" in err
+    assert "sum to 1" in err
+
+
+def test_ev_rejects_malformed_outcome(capsys):
+    assert main(["ev", "--outcomes", "0.6-10"]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_ev_rejects_non_numeric_outcome(capsys):
+    assert main(["ev", "--outcomes", "abc:10,0.4:-5"]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_kelly_rejects_p_out_of_range(capsys):
+    assert main(["kelly", "--p", "1.5", "--odds", "1.0"]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_kelly_rejects_non_positive_odds(capsys):
+    assert main(["kelly", "--p", "0.55", "--odds", "0"]) == 2
+    assert "error:" in capsys.readouterr().err

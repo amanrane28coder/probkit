@@ -25,3 +25,27 @@ def test_coin_at_least_command(capsys):
     assert main(["coin", "--flips", "10", "--heads", "3", "--at-least"]) == 0
     out = capsys.readouterr().out
     assert "P(X >= 3) = 121/128" in out
+
+
+def test_ev_command(capsys):
+    assert main(["ev", "--outcomes", "0.6:10,0.4:-5"]) == 0
+    out = capsys.readouterr().out
+    assert "E[X] = 4" in out
+
+
+def test_ev_command_fractional_result(capsys):
+    assert main(["ev", "--outcomes", "0.5:1,0.5:2"]) == 0
+    assert "E[X] = 3/2" in capsys.readouterr().out
+
+
+def test_kelly_command(capsys):
+    assert main(["kelly", "--p", "0.55", "--odds", "1.0"]) == 0
+    out = capsys.readouterr().out
+    assert "f* = 1/10" in out
+    assert "10.00% of bankroll" in out
+
+
+def test_kelly_negative_edge_says_dont_bet(capsys):
+    assert main(["kelly", "--p", "0.4", "--odds", "1.0"]) == 0
+    out = capsys.readouterr().out
+    assert "don't bet" in out

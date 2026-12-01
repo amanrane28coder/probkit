@@ -70,3 +70,56 @@ class TestCoin:
             core.coin_exactly(5, 6)
         with pytest.raises(ValueError):
             core.coin_at_least(-1, 0)
+
+
+class TestExpectedValue:
+    def test_weighted_outcomes(self):
+        outcomes = [(Fraction(3, 5), Fraction(10)), (Fraction(2, 5), Fraction(-5))]
+        assert core.expected_value(outcomes) == Fraction(4)
+
+    def test_fair_game_is_zero(self):
+        outcomes = [(Fraction(1, 2), Fraction(1)), (Fraction(1, 2), Fraction(-1))]
+        assert core.expected_value(outcomes) == Fraction(0)
+
+    def test_certain_outcome(self):
+        assert core.expected_value([(Fraction(1), Fraction(42))]) == Fraction(42)
+
+    def test_result_is_exact_fraction(self):
+        outcomes = [(Fraction(1, 3), Fraction(1)), (Fraction(2, 3), Fraction(2))]
+        result = core.expected_value(outcomes)
+        assert result == Fraction(5, 3)
+        assert isinstance(result, Fraction)
+
+    def test_probabilities_must_sum_to_one(self):
+        outcomes = [(Fraction(1, 2), Fraction(10)), (Fraction(1, 4), Fraction(-5))]
+        with pytest.raises(ValueError, match="sum to 1"):
+            core.expected_value(outcomes)
+
+    def test_empty_outcomes_rejected(self):
+        with pytest.raises(ValueError):
+            core.expected_value([])
+
+
+class TestKelly:
+    def test_even_money_edge(self):
+        # p = 0.55, b = 1 -> f* = (0.55 - 0.45) / 1 = 0.10
+        assert core.kelly_fraction(Fraction(11, 20), Fraction(1)) == Fraction(1, 10)
+
+    def test_fair_bet_is_zero(self):
+        assert core.kelly_fraction(Fraction(1, 2), Fraction(1)) == Fraction(0)
+
+    def test_negative_edge_is_negative(self):
+        result = core.kelly_fraction(Fraction(2, 5), Fraction(1))
+        assert result == Fraction(-1, 5)
+
+    def test_longer_odds(self):
+        # p = 0.5, b = 2 -> f* = (1.0 - 0.5) / 2 = 0.25
+        assert core.kelly_fraction(Fraction(1, 2), Fraction(2)) == Fraction(1, 4)
+
+    def test_invalid_inputs_raise(self):
+        with pytest.raises(ValueError):
+            core.kelly_fraction(Fraction(0), Fraction(1))
+        with pytest.raises(ValueError):
+            core.kelly_fraction(Fraction(1), Fraction(1))
+        with pytest.raises(ValueError):
+            core.kelly_fraction(Fraction(1, 2), Fraction(0))

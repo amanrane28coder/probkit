@@ -56,3 +56,36 @@ def coin_at_least(flips: int, heads: int) -> Fraction:
     _validate_coin(flips, heads)
     favourable = sum(comb(flips, k) for k in range(heads, flips + 1))
     return Fraction(favourable, 2**flips)
+
+
+def expected_value(outcomes: list[tuple[Fraction, Fraction]]) -> Fraction:
+    """Expected value of a discrete distribution.
+
+    ``outcomes`` is a list of ``(probability, value)`` pairs, both exact
+    Fractions. The probabilities must sum to exactly 1.
+    """
+    if not outcomes:
+        raise ValueError("at least one outcome is required")
+    total_probability = sum((p for p, _ in outcomes), Fraction(0))
+    if total_probability != 1:
+        raise ValueError(f"probabilities must sum to 1, got {total_probability}")
+    for probability, _ in outcomes:
+        if probability < 0:
+            raise ValueError("probabilities must not be negative")
+    return sum((p * v for p, v in outcomes), Fraction(0))
+
+
+def kelly_fraction(win_probability: Fraction, net_odds: Fraction) -> Fraction:
+    """Kelly fraction f* = (b*p - q) / b.
+
+    ``win_probability`` is p, ``net_odds`` is b (profit per unit staked;
+    1 means even money), and q = 1 - p. The result is the raw Kelly
+    fraction — it may be negative, which means "no edge, do not bet".
+    Interpreting/clamping it is the caller's job.
+    """
+    if not 0 < win_probability < 1:
+        raise ValueError("p must be strictly between 0 and 1")
+    if net_odds <= 0:
+        raise ValueError("odds must be positive")
+    lose_probability = 1 - win_probability
+    return (net_odds * win_probability - lose_probability) / net_odds
