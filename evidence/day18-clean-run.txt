@@ -1,0 +1,21 @@
+probkit — fresh-clone check (Day 18 style: clean room)
+Date: Dec 1, 2026
+
+$ git clone <repo> /tmp/probkit-clone && cd /tmp/probkit-clone
+HEAD: ca8a21b Merge branch 'docs/readme-and-evidence'
+Commits in clone: 22
+
+$ python -m pytest -q
+.............................................                            [100%]
+45 passed in 0.11s
+
+$ python -m probkit dice --sides 6 --count 2 --target 7
+P(sum = 7) = 1/6 ≈ 0.166667
+$ python -m probkit coin --flips 10 --heads 3 --at-least
+P(X >= 3) = 121/128 ≈ 0.945312
+$ python -m probkit ev --outcomes "0.6:10,0.4:-5"
+E[X] = 4 ≈ 4.000000
+$ python -m probkit kelly --p 0.55 --odds 1.0
+f* = 1/10 ≈ 0.100000 (10.00% of bankroll)
+
+Result: suite green and all four commands work from a fresh clone with no install step.
