@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "probkit"
+version = "0.1.0"
+description = "Exact probability and expected-value CLI (zero dependencies, Fraction arithmetic)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aman Rane" }]
+
+[project.scripts]
+probkit = "probkit.cli:run"
+
+[tool.setuptools]
+packages = ["probkit"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
