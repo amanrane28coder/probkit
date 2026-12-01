@@ -1,0 +1,110 @@
+Brute-force verification of probkit.core.streak_probability
+Method: enumerate all 2^n sequences (itertools.product), count those with a run of >= k heads; compare with the integer-DP core function.
+Scratch script: /tmp/bruteforce_streak.py (not committed)
+
+OK   flips= 0 run= 1 brute=0 dp=0
+OK   flips= 0 run= 2 brute=0 dp=0
+OK   flips= 1 run= 1 brute=1/2 dp=1/2
+OK   flips= 1 run= 2 brute=0 dp=0
+OK   flips= 1 run= 3 brute=0 dp=0
+OK   flips= 2 run= 1 brute=3/4 dp=3/4
+OK   flips= 2 run= 2 brute=1/4 dp=1/4
+OK   flips= 2 run= 3 brute=0 dp=0
+OK   flips= 2 run= 4 brute=0 dp=0
+OK   flips= 3 run= 1 brute=7/8 dp=7/8
+OK   flips= 3 run= 2 brute=3/8 dp=3/8
+OK   flips= 3 run= 3 brute=1/8 dp=1/8
+OK   flips= 3 run= 4 brute=0 dp=0
+OK   flips= 3 run= 5 brute=0 dp=0
+OK   flips= 4 run= 1 brute=15/16 dp=15/16
+OK   flips= 4 run= 2 brute=1/2 dp=1/2
+OK   flips= 4 run= 3 brute=3/16 dp=3/16
+OK   flips= 4 run= 4 brute=1/16 dp=1/16
+OK   flips= 4 run= 5 brute=0 dp=0
+OK   flips= 4 run= 6 brute=0 dp=0
+OK   flips= 5 run= 1 brute=31/32 dp=31/32
+OK   flips= 5 run= 2 brute=19/32 dp=19/32
+OK   flips= 5 run= 3 brute=1/4 dp=1/4
+OK   flips= 5 run= 4 brute=3/32 dp=3/32
+OK   flips= 5 run= 5 brute=1/32 dp=1/32
+OK   flips= 5 run= 6 brute=0 dp=0
+OK   flips= 5 run= 7 brute=0 dp=0
+OK   flips= 6 run= 1 brute=63/64 dp=63/64
+OK   flips= 6 run= 2 brute=43/64 dp=43/64
+OK   flips= 6 run= 3 brute=5/16 dp=5/16
+OK   flips= 6 run= 4 brute=1/8 dp=1/8
+OK   flips= 6 run= 5 brute=3/64 dp=3/64
+OK   flips= 6 run= 6 brute=1/64 dp=1/64
+OK   flips= 6 run= 7 brute=0 dp=0
+OK   flips= 6 run= 8 brute=0 dp=0
+OK   flips= 7 run= 1 brute=127/128 dp=127/128
+OK   flips= 7 run= 2 brute=47/64 dp=47/64
+OK   flips= 7 run= 3 brute=47/128 dp=47/128
+OK   flips= 7 run= 4 brute=5/32 dp=5/32
+OK   flips= 7 run= 5 brute=1/16 dp=1/16
+OK   flips= 7 run= 6 brute=3/128 dp=3/128
+OK   flips= 7 run= 7 brute=1/128 dp=1/128
+OK   flips= 7 run= 8 brute=0 dp=0
+OK   flips= 7 run= 9 brute=0 dp=0
+OK   flips= 8 run= 1 brute=255/256 dp=255/256
+OK   flips= 8 run= 2 brute=201/256 dp=201/256
+OK   flips= 8 run= 3 brute=107/256 dp=107/256
+OK   flips= 8 run= 4 brute=3/16 dp=3/16
+OK   flips= 8 run= 5 brute=5/64 dp=5/64
+OK   flips= 8 run= 6 brute=1/32 dp=1/32
+OK   flips= 8 run= 7 brute=3/256 dp=3/256
+OK   flips= 8 run= 8 brute=1/256 dp=1/256
+OK   flips= 8 run= 9 brute=0 dp=0
+OK   flips= 8 run=10 brute=0 dp=0
+OK   flips= 9 run= 1 brute=511/512 dp=511/512
+OK   flips= 9 run= 2 brute=423/512 dp=423/512
+OK   flips= 9 run= 3 brute=119/256 dp=119/256
+OK   flips= 9 run= 4 brute=111/512 dp=111/512
+OK   flips= 9 run= 5 brute=3/32 dp=3/32
+OK   flips= 9 run= 6 brute=5/128 dp=5/128
+OK   flips= 9 run= 7 brute=1/64 dp=1/64
+OK   flips= 9 run= 8 brute=3/512 dp=3/512
+OK   flips= 9 run= 9 brute=1/512 dp=1/512
+OK   flips= 9 run=10 brute=0 dp=0
+OK   flips= 9 run=11 brute=0 dp=0
+OK   flips=10 run= 1 brute=1023/1024 dp=1023/1024
+OK   flips=10 run= 2 brute=55/64 dp=55/64
+OK   flips=10 run= 3 brute=65/128 dp=65/128
+OK   flips=10 run= 4 brute=251/1024 dp=251/1024
+OK   flips=10 run= 5 brute=7/64 dp=7/64
+OK   flips=10 run= 6 brute=3/64 dp=3/64
+OK   flips=10 run= 7 brute=5/256 dp=5/256
+OK   flips=10 run= 8 brute=1/128 dp=1/128
+OK   flips=10 run= 9 brute=3/1024 dp=3/1024
+OK   flips=10 run=10 brute=1/1024 dp=1/1024
+OK   flips=10 run=11 brute=0 dp=0
+OK   flips=10 run=12 brute=0 dp=0
+OK   flips=11 run= 1 brute=2047/2048 dp=2047/2048
+OK   flips=11 run= 2 brute=1815/2048 dp=1815/2048
+OK   flips=11 run= 3 brute=1121/2048 dp=1121/2048
+OK   flips=11 run= 4 brute=279/1024 dp=279/1024
+OK   flips=11 run= 5 brute=255/2048 dp=255/2048
+OK   flips=11 run= 6 brute=7/128 dp=7/128
+OK   flips=11 run= 7 brute=3/128 dp=3/128
+OK   flips=11 run= 8 brute=5/512 dp=5/512
+OK   flips=11 run= 9 brute=1/256 dp=1/256
+OK   flips=11 run=10 brute=3/2048 dp=3/2048
+OK   flips=11 run=11 brute=1/2048 dp=1/2048
+OK   flips=11 run=12 brute=0 dp=0
+OK   flips=11 run=13 brute=0 dp=0
+OK   flips=12 run= 1 brute=4095/4096 dp=4095/4096
+OK   flips=12 run= 2 brute=3719/4096 dp=3719/4096
+OK   flips=12 run= 3 brute=2391/4096 dp=2391/4096
+OK   flips=12 run= 4 brute=153/512 dp=153/512
+OK   flips=12 run= 5 brute=571/4096 dp=571/4096
+OK   flips=12 run= 6 brute=1/16 dp=1/16
+OK   flips=12 run= 7 brute=7/256 dp=7/256
+OK   flips=12 run= 8 brute=3/256 dp=3/256
+OK   flips=12 run= 9 brute=5/1024 dp=5/1024
+OK   flips=12 run=10 brute=1/512 dp=1/512
+OK   flips=12 run=11 brute=3/4096 dp=3/4096
+OK   flips=12 run=12 brute=1/4096 dp=1/4096
+OK   flips=12 run=13 brute=0 dp=0
+OK   flips=12 run=14 brute=0 dp=0
+
+104 comparisons, 0 failures

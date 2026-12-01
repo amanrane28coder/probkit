@@ -58,6 +58,32 @@ def coin_at_least(flips: int, heads: int) -> Fraction:
     return Fraction(favourable, 2**flips)
 
 
+def streak_probability(flips: int, run: int) -> Fraction:
+    """Exact probability of at least one run of ``run`` or more heads.
+
+    Counts the flip sequences of length ``flips`` that contain a run of
+    at least ``run`` consecutive heads, using an integer DP over the
+    current trailing run length (states ``0..run - 1`` for sequences
+    that have not succeeded yet, plus an absorbing success count).
+    The result is ``successes / 2**flips`` as an exact Fraction.
+    """
+    if flips < 0:
+        raise ValueError("flips must be at least 0")
+    if run < 1:
+        raise ValueError("run must be at least 1")
+    states = [0] * run
+    states[0] = 1
+    succeeded = 0
+    for _ in range(flips):
+        nxt = [0] * run
+        nxt[0] = sum(states)
+        for length in range(run - 1):
+            nxt[length + 1] = states[length]
+        succeeded = 2 * succeeded + states[run - 1]
+        states = nxt
+    return Fraction(succeeded, 2**flips)
+
+
 def expected_value(outcomes: list[tuple[Fraction, Fraction]]) -> Fraction:
     """Expected value of a discrete distribution.
 

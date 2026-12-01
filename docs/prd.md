@@ -69,6 +69,21 @@ Acceptance criteria:
   explicit "don't bet" note.
 - `p` outside `(0, 1)` or non-positive odds are rejected with an error.
 
+### Feature 5 — `streak` (run probability)
+
+Print the exact probability of at least one run of k or more
+consecutive heads in n fair coin tosses.
+
+Acceptance criteria:
+
+- `probkit streak --flips 10 --run 3` prints `65/128 ≈ 0.507812`.
+- Hand-checkable small case: `streak --flips 3 --run 2` prints `3/8`
+  (favourable sequences: HHH, HHT, THH).
+- `run > flips` prints `0`; `flips = 0` prints `0`.
+- A run of 1 is exactly "at least one head": the result is
+  `1 − (1/2)^flips`, so `streak --flips 1 --run 1` prints `1/2`.
+- `run < 1` or `flips < 0` exits with code 2 and a clear error.
+
 ### Cross-cutting
 
 - Zero third-party runtime dependencies; standard library only.

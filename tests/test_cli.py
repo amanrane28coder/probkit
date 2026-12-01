@@ -27,6 +27,13 @@ def test_coin_at_least_command(capsys):
     assert "P(X >= 3) = 121/128" in out
 
 
+def test_streak_command(capsys):
+    assert main(["streak", "--flips", "10", "--run", "3"]) == 0
+    out = capsys.readouterr().out
+    assert "P(at least one run of 3 in 10 flips) = 65/128" in out
+    assert "0.507812" in out
+
+
 def test_ev_command(capsys):
     assert main(["ev", "--outcomes", "0.6:10,0.4:-5"]) == 0
     out = capsys.readouterr().out

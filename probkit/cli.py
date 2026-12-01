@@ -38,6 +38,15 @@ def cmd_coin(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_streak(args: argparse.Namespace) -> int:
+    probability = core.streak_probability(args.flips, args.run)
+    print(
+        f"P(at least one run of {args.run} in {args.flips} flips) = "
+        f"{format_probability(probability)}"
+    )
+    return 0
+
+
 def parse_outcomes(text: str) -> list[tuple[Fraction, Fraction]]:
     """Parse ``"0.6:10,0.4:-5"`` into exact (probability, value) Fraction pairs.
 
@@ -107,6 +116,13 @@ def build_parser() -> argparse.ArgumentParser:
         help="compute P(X >= heads) instead of P(X = heads)",
     )
     coin.set_defaults(handler=cmd_coin)
+
+    streak = subparsers.add_parser(
+        "streak", help="probability of at least one run of consecutive heads"
+    )
+    streak.add_argument("--flips", type=int, required=True, help="number of tosses")
+    streak.add_argument("--run", type=int, required=True, help="run length to reach")
+    streak.set_defaults(handler=cmd_streak)
 
     ev = subparsers.add_parser("ev", help="expected value of a discrete distribution")
     ev.add_argument(

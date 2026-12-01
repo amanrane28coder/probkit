@@ -1,0 +1,44 @@
+Manual runs of the new streak command (python -m probkit, from the repo root)
+
+$ probkit streak --flips 10 --run 3
+P(at least one run of 3 in 10 flips) = 65/128 ≈ 0.507812
+exit=0
+
+$ probkit streak --flips 3 --run 2
+P(at least one run of 2 in 3 flips) = 3/8 ≈ 0.375000
+exit=0
+
+$ probkit streak --flips 3 --run 5   (edge: run > flips)
+P(at least one run of 5 in 3 flips) = 0 ≈ 0.000000
+exit=0
+
+$ probkit streak --flips 0 --run 2   (edge: flips = 0)
+P(at least one run of 2 in 0 flips) = 0 ≈ 0.000000
+exit=0
+
+$ probkit streak --flips 1 --run 1   (edge: run = 1)
+P(at least one run of 1 in 1 flips) = 1/2 ≈ 0.500000
+exit=0
+
+$ probkit streak --flips 10 --run 0   (invalid: run <= 0)
+error: run must be at least 1
+exit=2
+
+$ probkit streak --flips -1 --run 2   (invalid: flips < 0)
+error: flips must be at least 0
+exit=2
+
+Full verification
+
+$ python -m pytest -q
+..........................................................               [100%]
+58 passed in 0.08s
+exit=0
+
+$ ruff check .
+All checks passed!
+exit=0
+
+$ ruff format --check .
+19 files already formatted
+exit=0

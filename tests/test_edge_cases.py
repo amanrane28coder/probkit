@@ -28,6 +28,26 @@ def test_coin_rejects_negative_flips(capsys):
     assert "error:" in capsys.readouterr().err
 
 
+def test_streak_rejects_zero_run(capsys):
+    assert main(["streak", "--flips", "10", "--run", "0"]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_streak_rejects_negative_run(capsys):
+    assert main(["streak", "--flips", "10", "--run", "-2"]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_streak_rejects_negative_flips(capsys):
+    assert main(["streak", "--flips", "-1", "--run", "2"]) == 2
+    assert "error:" in capsys.readouterr().err
+
+
+def test_streak_run_above_flips_prints_zero(capsys):
+    assert main(["streak", "--flips", "3", "--run", "5"]) == 0
+    assert "= 0 ≈" in capsys.readouterr().out
+
+
 def test_ev_rejects_probabilities_not_summing_to_one(capsys):
     assert main(["ev", "--outcomes", "0.5:10,0.4:-5"]) == 2
     err = capsys.readouterr().err

@@ -72,6 +72,43 @@ class TestCoin:
             core.coin_at_least(-1, 0)
 
 
+class TestStreak:
+    def test_three_flips_run_of_two(self):
+        # Hand-worked: of the 8 sequences, HHH, HHT and THH contain HH.
+        assert core.streak_probability(3, 2) == Fraction(3, 8)
+
+    def test_ten_flips_run_of_three(self):
+        assert core.streak_probability(10, 3) == Fraction(65, 128)
+
+    def test_run_of_one_is_at_least_one_head(self):
+        # A run of 1 head is exactly "at least one head": 1 - (1/2)^flips.
+        assert core.streak_probability(1, 1) == Fraction(1, 2)
+        assert core.streak_probability(10, 1) == Fraction(1023, 1024)
+
+    def test_run_longer_than_flips_is_zero(self):
+        assert core.streak_probability(3, 5) == Fraction(0)
+        assert core.streak_probability(2, 3) == Fraction(0)
+
+    def test_zero_flips_is_zero(self):
+        assert core.streak_probability(0, 1) == Fraction(0)
+        assert core.streak_probability(0, 3) == Fraction(0)
+
+    def test_run_equal_to_flips_needs_all_heads(self):
+        assert core.streak_probability(5, 5) == Fraction(1, 32)
+
+    def test_result_is_exact_fraction(self):
+        result = core.streak_probability(7, 2)
+        assert isinstance(result, Fraction)
+
+    def test_invalid_inputs_raise(self):
+        with pytest.raises(ValueError):
+            core.streak_probability(-1, 2)
+        with pytest.raises(ValueError):
+            core.streak_probability(5, 0)
+        with pytest.raises(ValueError):
+            core.streak_probability(5, -1)
+
+
 class TestExpectedValue:
     def test_weighted_outcomes(self):
         outcomes = [(Fraction(3, 5), Fraction(10)), (Fraction(2, 5), Fraction(-5))]
