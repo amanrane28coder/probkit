@@ -1,0 +1,39 @@
+Day 2 — CI: red, diagnosed, fixed, green
+=========================================
+Repo: https://github.com/amanrane28coder/probkit
+Workflow: .github/workflows/ci.yml (GitHub Actions, Python 3.12, pytest + ruff)
+
+RUN #1 — FAILURE (real)
+-----------------------
+Run: https://github.com/amanrane28coder/probkit/actions/runs/46605195853
+Commit 64bfbca on main, triggered via push, Dec 1, 2026 — Status: Failure, 11s.
+Annotation: "test — Process completed with exit code 2."
+
+DIAGNOSIS (reproduced locally in a clean venv, exact CI steps)
+--------------------------------------------------------------
+Running the `pytest` entry point (as CI does) from a fresh clone, with the
+package NOT installed:
+
+    ERROR collecting tests/test_cli.py
+    ModuleNotFoundError: No module named 'probkit'
+    ERROR collecting tests/test_core.py
+    ERROR collecting tests/test_edge_cases.py
+    Interrupted: 3 errors during collection — exit code 2
+
+Root cause: CI never installed the probkit package, so the tests could not
+import it. Local runs had masked this: `python -m pytest` puts the repo root
+on sys.path, and the dev venv had the package importable. Ruff passed (exit 0).
+
+FIX
+---
+Added one step to ci.yml before the test step:
+
+    - name: Install probkit (so tests can import the package)
+      run: python -m pip install -e .
+
+Verified in the same clean venv after the fix: 45 passed, exit code 0.
+Commit: "fix: CI installs the package before running tests (run #1 failed
+with ModuleNotFoundError: No module named 'probkit')".
+
+RUN #2 — see the Actions tab; this file was committed with the fix, and the
+green run it triggered is the Day 2 evidence link in the Discussion post.
