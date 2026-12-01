@@ -45,3 +45,9 @@ see `evidence/day2-ci.txt`).
 
 The same rules live in `.qodo/rules.md` for Qodo's review standards.
 Playbook for the most common task: `.qodo/commands/add-command.md`.
+6. **Feasibility before allocation.** Check a request can succeed before
+   allocating memory proportional to an input (e.g. `streak` returns 0
+   when run > flips, before any state is built), with an extreme-input
+   regression test. *Scope:* core.py. *Why:* Qodo's review of PR #4
+   showed `streak --flips 3 --run 1000000000` would exhaust memory
+   instead of printing 0.

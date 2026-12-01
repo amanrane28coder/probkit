@@ -55,3 +55,13 @@ that promise is a bug, even if the output looks plausible.
   failing test to make CI green — fix the code or the test's maths.
 - Never commit secrets, tokens, or machine-local paths.
 - Never rewrite published history (`rebase`/`push --force`) on `main`.
+
+## Feasibility before allocation (added Dec 1, from Qodo review evidence)
+
+- A core function must check that the request can succeed **before**
+  allocating memory proportional to any input. Example: `streak`
+  returns `Fraction(0)` when `run > flips` before building any state.
+- Every such guard ships with a regression test using an extreme
+  input (e.g. `streak_probability(3, 10**9) == 0`).
+- Source: Qodo Merge review of PR #4 (finding 1, High — "Impossible
+  runs can exhaust memory"), fixed in commit 3e388bc.

@@ -1,0 +1,13 @@
+=== FRESH SETUP TEST — 2026-12-01 09:21 Asia ===
+Cloned: https://github.com/amanrane28coder/probkit (main @ 34a9f9a)
+--- README examples ---
+P(sum = 7) = 1/6 ≈ 0.166667
+P(X = 3) = 15/128 ≈ 0.117188
+P(X >= 3) = 121/128 ≈ 0.945312
+E[X] = 4 ≈ 4.000000
+f* = 1/10 ≈ 0.100000 (10.00% of bankroll)
+P(at least one run of 3 in 10 flips) = 65/128 ≈ 0.507812
+--- full verification (AGENTS.md) ---
+61 passed in 0.21s
+All checks passed!
+21 files already formatted
