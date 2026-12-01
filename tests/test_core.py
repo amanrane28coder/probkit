@@ -1,5 +1,6 @@
 """Tests for probkit.core — dice and coin mathematics."""
 
+import itertools
 from fractions import Fraction
 
 import pytest
@@ -107,6 +108,35 @@ class TestStreak:
             core.streak_probability(5, 0)
         with pytest.raises(ValueError):
             core.streak_probability(5, -1)
+
+    def test_matches_brute_force_for_small_inputs(self):
+        # Enumerate every flip sequence for n = 0..10 and every k, and
+        # count those containing a run of at least k heads. This keeps
+        # the brute-force check inside the suite (it previously lived
+        # only in an evidence file from a scratch script).
+        for n in range(0, 11):
+            sequences = list(itertools.product((0, 1), repeat=n))
+            for k in range(1, n + 3):
+                count = 0
+                for seq in sequences:
+                    longest = current = 0
+                    for flip in seq:
+                        current = current + 1 if flip else 0
+                        longest = max(longest, current)
+                    if longest >= k:
+                        count += 1
+                assert core.streak_probability(n, k) == Fraction(count, 2**n)
+
+    def test_huge_run_with_few_flips_is_zero_without_allocating(self):
+        # Regression: run > flips must return 0 immediately, not build
+        # a state list proportional to run (memory exhaustion).
+        assert core.streak_probability(3, 10**9) == Fraction(0)
+
+    def test_large_feasible_input(self):
+        # A run just shorter than the flips: only H...H, TH...H and
+        # H...HT qualify, so the probability is exactly 3 / 2**flips.
+        assert core.streak_probability(2000, 1999) == Fraction(3, 2**2000)
+        assert core.streak_probability(2000, 2000) == Fraction(1, 2**2000)
 
 
 class TestExpectedValue:
