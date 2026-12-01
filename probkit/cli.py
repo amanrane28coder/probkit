@@ -79,8 +79,7 @@ def cmd_kelly(args: argparse.Namespace) -> int:
         print("No edge: the Kelly fraction is not positive, so it is clamped to 0 — don't bet.")
     else:
         print(
-            f"f* = {format_fraction(raw)} ≈ {float(raw):.6f} "
-            f"({float(raw) * 100:.2f}% of bankroll)"
+            f"f* = {format_fraction(raw)} ≈ {float(raw):.6f} ({float(raw) * 100:.2f}% of bankroll)"
         )
     return 0
 
