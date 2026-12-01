@@ -14,7 +14,7 @@ python -m pip install pytest ruff # dev tools
 ## Verify (run all before committing)
 
 ```
-pytest -q        # 45 tests must pass
+pytest -q        # 61 tests must pass
 ruff check .     # lint must be clean
 ruff format --check .
 ```
@@ -51,3 +51,12 @@ Playbook for the most common task: `.qodo/commands/add-command.md`.
    regression test. *Scope:* core.py. *Why:* Qodo's review of PR #4
    showed `streak --flips 3 --run 1000000000` would exhaust memory
    instead of printing 0.
+7. **Cost and proof before trust.** For a new core function, state its
+   time and memory cost in the input sizes. Ship (a) a large-feasible-input
+   test that would be slow under the naive scaling, and (b) the independent
+   verification itself as a test in the suite — not only as a scratch script
+   or evidence file. Infeasible inputs get the rule-6 feasibility guard with
+   its regression test. *Scope:* core.py and tests. *Why:* Qodo's review of
+   PR #4 showed the `streak` DP was O(flips × run) and its brute-force proof
+   lived only in an evidence file, so neither gap was visible to CI until
+   review.

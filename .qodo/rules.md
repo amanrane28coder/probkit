@@ -65,3 +65,21 @@ that promise is a bug, even if the output looks plausible.
   input (e.g. `streak_probability(3, 10**9) == 0`).
 - Source: Qodo Merge review of PR #4 (finding 1, High — "Impossible
   runs can exhaust memory"), fixed in commit 3e388bc.
+
+## Cost and proof before trust (added Dec 1, from Qodo review evidence)
+
+- For a new core function, state its time and memory cost in the input
+  sizes before trusting the implementation.
+- Ship a large-feasible-input test that would be slow under the naive
+  scaling (e.g. `streak_probability(2000, 1999) == Fraction(3, 2**2000)`,
+  which took 0.54 s under the O(flips × run) DP and 0.001 s under the
+  rolling-window recurrence).
+- The independent verification itself must be a test in the suite — not
+  only a scratch script or evidence file (e.g.
+  `test_matches_brute_force_for_small_inputs` in `tests/test_core.py`).
+  With that test deselected, the suite still passed 60/60, so the gap
+  was invisible to CI.
+- Source: Qodo Merge review of PR #4 (findings 2 and 3 — requirement
+  gap on brute-force verification, Medium O(flips × run) runtime),
+  fixed in commit 3e388bc; Day 19 analysis in
+  qodo-hackathon/software-factory-hackathon Discussion #21.
