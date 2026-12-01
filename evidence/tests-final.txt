@@ -1,0 +1,59 @@
+probkit — final test run (pytest -v)
+Date: Dec 1, 2026
+
+$ python -m pytest -v
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- /home/hatch/workspace/qodo-hackathon/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/hatch/workspace/qodo-hackathon/probkit
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 45 items
+
+tests/test_cli.py::test_dice_command PASSED                              [  2%]
+tests/test_cli.py::test_dice_defaults PASSED                             [  4%]
+tests/test_cli.py::test_coin_exactly_command PASSED                      [  6%]
+tests/test_cli.py::test_coin_at_least_command PASSED                     [  8%]
+tests/test_cli.py::test_ev_command PASSED                                [ 11%]
+tests/test_cli.py::test_ev_command_fractional_result PASSED              [ 13%]
+tests/test_cli.py::test_kelly_command PASSED                             [ 15%]
+tests/test_cli.py::test_kelly_negative_edge_says_dont_bet PASSED         [ 17%]
+tests/test_core.py::TestDice::test_two_d6_sum_seven PASSED               [ 20%]
+tests/test_core.py::TestDice::test_two_d6_extremes PASSED                [ 22%]
+tests/test_core.py::TestDice::test_single_die_is_uniform PASSED          [ 24%]
+tests/test_core.py::TestDice::test_impossible_target_is_zero PASSED      [ 26%]
+tests/test_core.py::TestDice::test_distribution_sums_to_one PASSED       [ 28%]
+tests/test_core.py::TestDice::test_distribution_is_exact_fractions PASSED [ 31%]
+tests/test_core.py::TestDice::test_invalid_inputs_raise PASSED           [ 33%]
+tests/test_core.py::TestCoin::test_exactly_three_heads_in_ten PASSED     [ 35%]
+tests/test_core.py::TestCoin::test_all_heads PASSED                      [ 37%]
+tests/test_core.py::TestCoin::test_zero_flips PASSED                     [ 40%]
+tests/test_core.py::TestCoin::test_exactly_probabilities_sum_to_one PASSED [ 42%]
+tests/test_core.py::TestCoin::test_at_least_zero_heads_is_certain PASSED [ 44%]
+tests/test_core.py::TestCoin::test_at_least_all_heads_equals_exactly_all_heads PASSED [ 46%]
+tests/test_core.py::TestCoin::test_at_least_three_heads_in_ten PASSED    [ 48%]
+tests/test_core.py::TestCoin::test_at_least_matches_complement PASSED    [ 51%]
+tests/test_core.py::TestCoin::test_invalid_inputs_raise PASSED           [ 53%]
+tests/test_core.py::TestExpectedValue::test_weighted_outcomes PASSED     [ 55%]
+tests/test_core.py::TestExpectedValue::test_fair_game_is_zero PASSED     [ 57%]
+tests/test_core.py::TestExpectedValue::test_certain_outcome PASSED       [ 60%]
+tests/test_core.py::TestExpectedValue::test_result_is_exact_fraction PASSED [ 62%]
+tests/test_core.py::TestExpectedValue::test_probabilities_must_sum_to_one PASSED [ 64%]
+tests/test_core.py::TestExpectedValue::test_empty_outcomes_rejected PASSED [ 66%]
+tests/test_core.py::TestKelly::test_even_money_edge PASSED               [ 68%]
+tests/test_core.py::TestKelly::test_fair_bet_is_zero PASSED              [ 71%]
+tests/test_core.py::TestKelly::test_negative_edge_is_negative PASSED     [ 73%]
+tests/test_core.py::TestKelly::test_longer_odds PASSED                   [ 75%]
+tests/test_core.py::TestKelly::test_invalid_inputs_raise PASSED          [ 77%]
+tests/test_edge_cases.py::test_dice_rejects_one_sided_die PASSED         [ 80%]
+tests/test_edge_cases.py::test_dice_rejects_zero_dice PASSED             [ 82%]
+tests/test_edge_cases.py::test_dice_impossible_target_prints_zero PASSED [ 84%]
+tests/test_edge_cases.py::test_coin_rejects_heads_above_flips PASSED     [ 86%]
+tests/test_edge_cases.py::test_coin_rejects_negative_flips PASSED        [ 88%]
+tests/test_edge_cases.py::test_ev_rejects_probabilities_not_summing_to_one PASSED [ 91%]
+tests/test_edge_cases.py::test_ev_rejects_malformed_outcome PASSED       [ 93%]
+tests/test_edge_cases.py::test_ev_rejects_non_numeric_outcome PASSED     [ 95%]
+tests/test_edge_cases.py::test_kelly_rejects_p_out_of_range PASSED       [ 97%]
+tests/test_edge_cases.py::test_kelly_rejects_non_positive_odds PASSED    [100%]
+
+============================== 45 passed in 0.10s ==============================

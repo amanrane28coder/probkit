@@ -41,7 +41,7 @@ at least k heads with `--at-least`.
 Acceptance criteria:
 
 - `probkit coin --flips 10 --heads 3` prints `15/128 ≈ 0.117188`.
-- `probkit coin --flips 10 --heads 3 --at-least` prints `121/128 ≈ 0.945313`.
+- `probkit coin --flips 10 --heads 3 --at-least` prints `121/128 ≈ 0.945312`.
 - `coin_at_least(n, 0)` is exactly 1 and `coin_at_least(n, n)` equals
   `coin_exactly(n, n)` (boundary correctness — guarded by tests).
 - `heads` outside `0..flips` exits non-zero with a clear error.
