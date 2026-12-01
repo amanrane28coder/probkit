@@ -1,0 +1,93 @@
+probkit — Day 4: the bug hunt
+Date: Dec 1, 2026
+
+The tests added in commit 4870615 (tests/core-and-cli) were run against
+the coin implementation from commit 0241c93 (feature/dice-coin). Five tests failed — all
+of them in coin_at_least. Failing run:
+
+$ python -m pytest -q
+...F...........FFFF......                                                [100%]
+=================================== FAILURES ===================================
+__________________________ test_coin_at_least_command __________________________
+
+capsys = <_pytest.capture.CaptureFixture object at 0x7ba3291bf860>
+
+    def test_coin_at_least_command(capsys):
+        assert main(["coin", "--flips", "10", "--heads", "3", "--at-least"]) == 0
+        out = capsys.readouterr().out
+>       assert "P(X >= 3) = 121/128" in out
+E       AssertionError: assert 'P(X >= 3) = 121/128' in 'P(X >= 3) = 53/64 ≈ 0.828125\n'
+
+tests/test_cli.py:27: AssertionError
+_________________ TestCoin.test_at_least_zero_heads_is_certain _________________
+
+self = <test_core.TestCoin object at 0x7ba3291be390>
+
+    def test_at_least_zero_heads_is_certain(self):
+>       assert core.coin_at_least(10, 0) == Fraction(1)
+E       assert Fraction(1023, 1024) == Fraction(1, 1)
+E        +  where Fraction(1023, 1024) = <function coin_at_least at 0x7ba3291b2980>(10, 0)
+E        +    where <function coin_at_least at 0x7ba3291b2980> = core.coin_at_least
+E        +  and   Fraction(1, 1) = Fraction(1)
+
+tests/test_core.py:56: AssertionError
+__________ TestCoin.test_at_least_all_heads_equals_exactly_all_heads ___________
+
+self = <test_core.TestCoin object at 0x7ba3291be660>
+
+    def test_at_least_all_heads_equals_exactly_all_heads(self):
+>       assert core.coin_at_least(10, 10) == core.coin_exactly(10, 10)
+E       assert Fraction(0, 1) == Fraction(1, 1024)
+E        +  where Fraction(0, 1) = <function coin_at_least at 0x7ba3291b2980>(10, 10)
+E        +    where <function coin_at_least at 0x7ba3291b2980> = core.coin_at_least
+E        +  and   Fraction(1, 1024) = <function coin_exactly at 0x7ba3291b28e0>(10, 10)
+E        +    where <function coin_exactly at 0x7ba3291b28e0> = core.coin_exactly
+
+tests/test_core.py:59: AssertionError
+__________________ TestCoin.test_at_least_three_heads_in_ten ___________________
+
+self = <test_core.TestCoin object at 0x7ba3291be930>
+
+    def test_at_least_three_heads_in_ten(self):
+>       assert core.coin_at_least(10, 3) == Fraction(121, 128)
+E       assert Fraction(53, 64) == Fraction(121, 128)
+E        +  where Fraction(53, 64) = <function coin_at_least at 0x7ba3291b2980>(10, 3)
+E        +    where <function coin_at_least at 0x7ba3291b2980> = core.coin_at_least
+E        +  and   Fraction(121, 128) = Fraction(121, 128)
+
+tests/test_core.py:62: AssertionError
+__________________ TestCoin.test_at_least_matches_complement ___________________
+
+self = <test_core.TestCoin object at 0x7ba3291bec00>
+
+    def test_at_least_matches_complement(self):
+        below = sum((core.coin_exactly(9, k) for k in range(4)), Fraction(0))
+>       assert core.coin_at_least(9, 4) == 1 - below
+E       assert Fraction(1, 2) == (1 - Fraction(65, 256))
+E        +  where Fraction(1, 2) = <function coin_at_least at 0x7ba3291b2980>(9, 4)
+E        +    where <function coin_at_least at 0x7ba3291b2980> = core.coin_at_least
+
+tests/test_core.py:66: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_cli.py::test_coin_at_least_command - AssertionError: assert...
+FAILED tests/test_core.py::TestCoin::test_at_least_zero_heads_is_certain - as...
+FAILED tests/test_core.py::TestCoin::test_at_least_all_heads_equals_exactly_all_heads
+FAILED tests/test_core.py::TestCoin::test_at_least_three_heads_in_ten - asser...
+FAILED tests/test_core.py::TestCoin::test_at_least_matches_complement - asser...
+5 failed, 20 passed in 0.10s
+(exit code: 1)
+
+Diagnosis: coin_at_least summed comb(flips, k) for k in range(heads + 1, flips + 1),
+which computes P(X > heads) — it silently dropped the exactly-heads term. The boundary
+tests caught it: coin_at_least(10, 0) returned 1023/1024 instead of 1, and
+coin_at_least(10, 10) returned 0 instead of 1/1024.
+
+Fix: sum from k = heads (range(heads, flips + 1)). Same tests, after the fix:
+
+$ python -m pytest -q
+.........................                                                [100%]
+25 passed in 0.05s
+(exit code: 0)
+
+$ python -m probkit coin --flips 10 --heads 3 --at-least
+P(X >= 3) = 121/128 ≈ 0.945312

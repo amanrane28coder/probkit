@@ -54,5 +54,5 @@ def coin_exactly(flips: int, heads: int) -> Fraction:
 def coin_at_least(flips: int, heads: int) -> Fraction:
     """Exact probability of at least ``heads`` heads in ``flips`` fair tosses."""
     _validate_coin(flips, heads)
-    favourable = sum(comb(flips, k) for k in range(heads + 1, flips + 1))
+    favourable = sum(comb(flips, k) for k in range(heads, flips + 1))
     return Fraction(favourable, 2**flips)
