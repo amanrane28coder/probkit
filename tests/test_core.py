@@ -1,5 +1,6 @@
 """Tests for probkit.core — dice and coin mathematics."""
 
+import itertools
 from fractions import Fraction
 
 import pytest
@@ -70,6 +71,72 @@ class TestCoin:
             core.coin_exactly(5, 6)
         with pytest.raises(ValueError):
             core.coin_at_least(-1, 0)
+
+
+class TestStreak:
+    def test_three_flips_run_of_two(self):
+        # Hand-worked: of the 8 sequences, HHH, HHT and THH contain HH.
+        assert core.streak_probability(3, 2) == Fraction(3, 8)
+
+    def test_ten_flips_run_of_three(self):
+        assert core.streak_probability(10, 3) == Fraction(65, 128)
+
+    def test_run_of_one_is_at_least_one_head(self):
+        # A run of 1 head is exactly "at least one head": 1 - (1/2)^flips.
+        assert core.streak_probability(1, 1) == Fraction(1, 2)
+        assert core.streak_probability(10, 1) == Fraction(1023, 1024)
+
+    def test_run_longer_than_flips_is_zero(self):
+        assert core.streak_probability(3, 5) == Fraction(0)
+        assert core.streak_probability(2, 3) == Fraction(0)
+
+    def test_zero_flips_is_zero(self):
+        assert core.streak_probability(0, 1) == Fraction(0)
+        assert core.streak_probability(0, 3) == Fraction(0)
+
+    def test_run_equal_to_flips_needs_all_heads(self):
+        assert core.streak_probability(5, 5) == Fraction(1, 32)
+
+    def test_result_is_exact_fraction(self):
+        result = core.streak_probability(7, 2)
+        assert isinstance(result, Fraction)
+
+    def test_invalid_inputs_raise(self):
+        with pytest.raises(ValueError):
+            core.streak_probability(-1, 2)
+        with pytest.raises(ValueError):
+            core.streak_probability(5, 0)
+        with pytest.raises(ValueError):
+            core.streak_probability(5, -1)
+
+    def test_matches_brute_force_for_small_inputs(self):
+        # Enumerate every flip sequence for n = 0..10 and every k, and
+        # count those containing a run of at least k heads. This keeps
+        # the brute-force check inside the suite (it previously lived
+        # only in an evidence file from a scratch script).
+        for n in range(0, 11):
+            sequences = list(itertools.product((0, 1), repeat=n))
+            for k in range(1, n + 3):
+                count = 0
+                for seq in sequences:
+                    longest = current = 0
+                    for flip in seq:
+                        current = current + 1 if flip else 0
+                        longest = max(longest, current)
+                    if longest >= k:
+                        count += 1
+                assert core.streak_probability(n, k) == Fraction(count, 2**n)
+
+    def test_huge_run_with_few_flips_is_zero_without_allocating(self):
+        # Regression: run > flips must return 0 immediately, not build
+        # a state list proportional to run (memory exhaustion).
+        assert core.streak_probability(3, 10**9) == Fraction(0)
+
+    def test_large_feasible_input(self):
+        # A run just shorter than the flips: only H...H, TH...H and
+        # H...HT qualify, so the probability is exactly 3 / 2**flips.
+        assert core.streak_probability(2000, 1999) == Fraction(3, 2**2000)
+        assert core.streak_probability(2000, 2000) == Fraction(1, 2**2000)
 
 
 class TestExpectedValue:

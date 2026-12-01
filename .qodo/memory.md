@@ -42,7 +42,11 @@ _Last updated: Dec 1, 2026_
 
 - Push to GitHub (`amanrane28coder/probkit`) so CI and the README
   badge go live; confirm the first green Actions run.
+- `streak` command (probability of at least one run of k or more
+  consecutive heads in n flips) implemented on
+  `feature/streak-command` for issue #1, following
+  `.qodo/commands/add-command.md`; verified against brute-force
+  enumeration (104 comparisons, 0 failures). Pending merge to `main`.
 - Possible v0.2 commands, following `.qodo/commands/add-command.md`:
-  `probkit cards` (hypergeometric probabilities) and
-  `probkit streak` (probability of a run of k successes).
+  `probkit cards` (hypergeometric probabilities).
 - Consider a `--json` output flag for scripting, if users ask for it.

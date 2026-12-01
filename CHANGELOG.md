@@ -2,6 +2,13 @@
 
 All notable changes to probkit are documented here.
 
+## Unreleased
+
+- New `streak` command: the exact probability of at least one run of
+  k or more consecutive heads in n fair coin flips
+  (`probkit streak --flips 10 --run 3` → `65/128 ≈ 0.507812`),
+  computed by integer DP over run-length states.
+
 ## [0.1.0] — 2026-12-01
 
 First release, built during the Qodo "Build Your Software Factory" hackathon.

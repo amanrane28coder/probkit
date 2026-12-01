@@ -52,6 +52,22 @@ $ probkit coin --flips 10 --heads 3 --at-least
 P(X >= 3) = 121/128 ≈ 0.945312
 ```
 
+### `streak` — runs of consecutive heads
+
+The exact probability that `n` fair tosses contain at least one run
+of `k` or more consecutive heads, counted with an integer DP over
+run-length states — no simulation.
+
+```console
+$ probkit streak --flips 10 --run 3
+P(at least one run of 3 in 10 flips) = 65/128 ≈ 0.507812
+
+$ probkit streak --flips 3 --run 2
+P(at least one run of 2 in 3 flips) = 3/8 ≈ 0.375000
+```
+
+A run longer than the number of flips prints `0`.
+
 ### `ev` — expected value
 
 Give a discrete distribution as comma-separated `prob:value` pairs.
