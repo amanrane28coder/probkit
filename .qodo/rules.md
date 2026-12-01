@@ -1,0 +1,57 @@
+# probkit — Project Rules
+
+These rules apply to every change, human or AI-assisted. They exist
+because probkit's only promise is **exactness**; anything that weakens
+that promise is a bug, even if the output looks plausible.
+
+## Code structure
+
+- `probkit/core.py` — pure mathematics only. No printing, no argparse,
+  no I/O. Functions take and return plain values (Fractions, dicts).
+- `probkit/cli.py` — argument parsing, input parsing/validation
+  messages, and output formatting. All user-facing text lives here.
+- `probkit/__main__.py` — thin shim so `python -m probkit` works.
+- `tests/` — pytest suites mirroring the package: `test_core.py`,
+  `test_cli.py`, `test_edge_cases.py`.
+- One subcommand = one `core` function + one `cmd_*` handler + tests.
+
+## The Fraction-exactness rule (non-negotiable)
+
+- **No floats in core probability paths.** Core functions count with
+  integers (`math.comb`, integer DP) and return `fractions.Fraction`.
+- Decimal user input (e.g. `0.6`) is converted with `Fraction("0.6")`
+  at the CLI boundary — never via `float`.
+- Floats may appear only in `cli.py`, only at print time, only to
+  render the `≈` decimal approximation next to the exact fraction.
+- Any test asserting a probability must compare `Fraction` objects,
+  never approximate float equality.
+
+## Naming
+
+- Core functions are verbs/nouns in snake_case that say the math:
+  `dice_sum_probability`, `coin_at_least`, `expected_value`,
+  `kelly_fraction`.
+- CLI handlers are `cmd_<subcommand>`; parsers are local variables
+  named after the subcommand.
+- Tests are `test_<unit>_<behaviour>`; classes group by unit
+  (`TestDice`, `TestCoin`, …).
+
+## Test requirements
+
+- Every new core function ships with tests in the same commit,
+  including at least one boundary case (0, 1, min, max) and one
+  invalid-input case.
+- Every bug fix ships with the regression test that caught it, and the
+  commit message names the bug and the test.
+- The full suite must pass before a branch is merged; merges to
+  `main` are `--no-ff` so feature history stays visible.
+
+## Never-do list
+
+- Never add a third-party runtime dependency. Standard library only.
+- Never use floats, `round()`, or sampling/Monte-Carlo in `core.py`.
+- Never print from `core.py` or read `sys.argv` outside `cli.py`.
+- Never merge with a failing test suite, and never delete or skip a
+  failing test to make CI green — fix the code or the test's maths.
+- Never commit secrets, tokens, or machine-local paths.
+- Never rewrite published history (`rebase`/`push --force`) on `main`.
